@@ -77,6 +77,53 @@
       ],
       pubs: [],
       links: [["Poster", "https://drive.google.com/drive/folders/1l2I8d9l82uNp2jDTn-PUjFvqcvj9woEW?usp=sharing"]]
+    },
+    {
+      id: "llm", kind: "neuro",
+      title: "Probing and lesioning language models",
+      tags: "GPT-2 · Llama · interpretability", years: "2026",
+      eyebrow: "Fall 2026 &nbsp;/&nbsp; ES 673 NeuroAI",
+      role: "IIT Gandhinagar &nbsp;·&nbsp; Course instructor: Prof. Vaibhav Tripathi",
+      lede: "Language models learn to write fluently from nothing but predicting the next word, yet it is unclear what they actually learn about grammar and meaning. I studied GPT-2 and Llama the way neuroscientists study a brain: watching their internal activity as they read carefully designed sentences, finding a small &ldquo;language network&rdquo; of units that responds the way the human language network does, and then switching parts off to see which abilities break. Grammar turned out to be recognised early and hard to destroy, while meaning is assembled later and breaks first, and a handful of attention heads hold factual knowledge that can be removed without touching grammar. The project closes with a brain-inspired agent, with a fast memory, sleep-like replay and a surprise signal, that keeps learning the names of new objects without forgetting the old ones.",
+      stats: [], points: [],
+      peek: { img: "assets/neuro/llm_thumb.jpg", tag: "GPT-2 · lesion profiles", light: true },
+      media: [
+        { img: "assets/neuro/llm_lesion_profiles.jpg", light: true, cap: "Lesion profiles in GPT-2: which abilities each lesion spares (1 = intact, 0 = chance)" },
+        { img: "assets/neuro/llm_localizer.jpg", light: true, cap: "A language localizer for GPT-2: units that respond like the human language network" },
+        { img: "assets/neuro/llm_cumulative_heads.jpg", light: true, cap: "Removing attention heads one after another: where the model breaks" }
+      ],
+      pubs: [], links: []
+    },
+    {
+      id: "brain", kind: "neuro",
+      title: "Brain as Teacher: guiding an agent with mouse neurons",
+      tags: "RNN · RL · IBL · CKA", years: "2026",
+      eyebrow: "Fall 2026 &nbsp;/&nbsp; ES 673 NeuroAI end-term project",
+      role: "IIT Gandhinagar &nbsp;·&nbsp; With A. Sinha &nbsp;·&nbsp; Course instructor: Prof. Vaibhav Tripathi",
+      lede: "A neural network can solve a task in many internal ways that score equally well in training but behave differently once conditions change. We asked whether recordings from a real brain could steer it towards a sturdier one. A recurrent agent learned a mouse decision-making task from the International Brain Laboratory by reward alone, while an extra loss (centred kernel alignment) pulled its trial-by-trial activity towards that of neurons recorded across the mouse brain during the same task. The brain-taught agent generalised better to new sessions and unseen conditions than an identical untaught agent, and beat shuffled-brain controls. The gain came from hard trials, where the neurons appear to teach a stronger, faster-updating belief about which side is more likely, without making the agent behave more like a mouse.",
+      stats: [], points: [],
+      peek: { img: "assets/neuro/brain_thumb.jpg", tag: "IBL task · hidden blocks", light: true },
+      media: [
+        { img: "assets/neuro/brain_task.jpg", light: true, cap: "The IBL task: hidden blocks shift which side the stimulus favours, tracked by an ideal observer" },
+        { img: "assets/neuro/brain_behaviour.jpg", light: true, cap: "Mice, the untaught agent and the brain-taught agent: choices and adaptation after a block switch" }
+      ],
+      pubs: [], links: []
+    },
+    {
+      id: "ieeg", kind: "neuro",
+      title: "Decoding speech from human brain recordings",
+      tags: "iEEG · LSTM · Transformer", years: "2026",
+      eyebrow: "Fall 2026 &nbsp;/&nbsp; ES 673 NeuroAI",
+      role: "IIT Gandhinagar &nbsp;·&nbsp; Course instructor: Prof. Vaibhav Tripathi",
+      lede: "Patients with electrodes on the surface of the brain, placed for epilepsy treatment, watched a short film of alternating speech and music scenes. I trained decoders, from simple linear models to LSTMs, temporal convolutional networks and Transformers, to tell from a single second of brain activity which kind of scene was playing, always testing on scenes the model had never seen. The signal came from high-frequency activity over auditory cortex, and a single well-placed electrode did just as well as the whole array. Mapping electrodes across six patients showed speech-preferring sites concentrated along the superior temporal gyrus. Ideas borrowed from the speech literature, written down before they were tested, did not improve the decoder: a reminder that the data decide.",
+      stats: [], points: [],
+      peek: { img: "assets/neuro/ieeg_thumb.jpg", tag: "iEEG · speech-preferring sites", light: true },
+      media: [
+        { img: "assets/neuro/ieeg_maps.jpg", light: true, cap: "Speech minus music activity on each electrode, and the accuracy lost when each one is switched off" },
+        { img: "assets/neuro/ieeg_six_patients.jpg", light: true, cap: "Electrodes from six patients: speech-preferring and sound-responsive sites" },
+        { img: "assets/neuro/ieeg_overview.jpg", light: true, cap: "The film's speech and music scenes, and the activity of the most informative electrode" }
+      ],
+      pubs: [], links: []
     }
   ];
 
@@ -166,13 +213,17 @@
   }
 
   /* ---------------- research rows ---------------- */
-  const rows = $("#rows");
-  PROJECTS.filter((p) => p.kind === "research").forEach((p, i) => {
-    const li = document.createElement("li");
-    li.className = "row reveal";
-    li.dataset.id = p.id;
-    li.innerHTML = `<button type="button" aria-label="Open project: ${p.title}"><span class="idx">0${i + 1}</span><span class="rt">${p.title}</span><span class="tags">${p.tags}</span><span class="yr">${p.years}</span></button>`;
-    rows.appendChild(li);
+  const KIND_LABEL = { research: "Research", neuro: "NeuroAI" };
+  [["research", "#rows"], ["neuro", "#rows-neuro"]].forEach(([kind, sel]) => {
+    const list = $(sel);
+    if (!list) return;
+    PROJECTS.filter((p) => p.kind === kind).forEach((p, i) => {
+      const li = document.createElement("li");
+      li.className = "row reveal";
+      li.dataset.id = p.id;
+      li.innerHTML = `<button type="button" aria-label="Open project: ${p.title}"><span class="idx">0${i + 1}</span><span class="rt">${p.title}</span><span class="tags">${p.tags}</span><span class="yr">${p.years}</span></button>`;
+      list.appendChild(li);
+    });
   });
 
   /* ---------------- peek preview ---------------- */
@@ -183,6 +234,7 @@
     if (!fine) return;
     if (peekRunner) { peekRunner.stop(); peekRunner = null; }
     peek.classList.remove("video", "image");
+    peek.classList.toggle("light", !!p.peek.light);
     peekVideo.pause();
     const ctx = peekCanvas.getContext("2d");
     ctx && ctx.clearRect(0, 0, peekCanvas.width, peekCanvas.height);
@@ -210,13 +262,14 @@
   }
   $$(".row").forEach((li) => {
     const p = PROJECTS.find((q) => q.id === li.dataset.id);
+    const list = li.parentElement;
     li.addEventListener("pointerenter", () => {
       $$(".row").forEach((r) => r.classList.remove("active"));
       li.classList.add("active");
-      rows.classList.add("hovering");
+      list.classList.add("hovering");
       showPeek(p);
     });
-    li.addEventListener("pointerleave", () => { li.classList.remove("active"); rows.classList.remove("hovering"); hidePeek(); });
+    li.addEventListener("pointerleave", () => { li.classList.remove("active"); list.classList.remove("hovering"); hidePeek(); });
     li.querySelector("button").addEventListener("click", (e) => openCase(p.id, e.clientX, e.clientY));
   });
 
@@ -301,7 +354,7 @@
     stCap.textContent = m.cap;
   }
   function fill(p, startIdx) {
-    $(".case-count").textContent = `${String(PROJECTS.indexOf(p) + 1).padStart(2, "0")} / ${String(PROJECTS.length).padStart(2, "0")}  ·  Research`;
+    $(".case-count").textContent = `${String(PROJECTS.indexOf(p) + 1).padStart(2, "0")} / ${String(PROJECTS.length).padStart(2, "0")}  ·  ${KIND_LABEL[p.kind] || "Research"}`;
     $(".case-eyebrow").innerHTML = p.eyebrow;
     $(".case-title").innerHTML = p.title;
     $(".case-role").innerHTML = p.role;

@@ -147,6 +147,8 @@ main { position: relative; z-index: 2; }
 .peek video, .peek .peek-img { opacity: 0; }
 .peek.video video, .peek.image .peek-img { opacity: 1; }
 .peek-tag { position: absolute; left: 12px; bottom: 10px; font-size: 10px; color: var(--ink); }
+.peek.light { background: #fff; }
+.peek.light .peek-tag { color: #0b0f18; background: rgba(233, 238, 248, 0.92); padding: 3px 7px; border-radius: 6px; }
 
 /* moksha */
 .moksha-grid { display: grid; grid-template-columns: 1fr 1.15fr; gap: clamp(30px, 5vw, 80px); align-items: center; }

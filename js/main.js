@@ -86,7 +86,7 @@
       role: "IIT Gandhinagar &nbsp;·&nbsp; Course instructor: Prof. Vaibhav Tripathi",
       lede: "Language models learn to write fluently from nothing but predicting the next word, yet it is unclear what they actually learn about grammar and meaning. I studied GPT-2 and Llama the way neuroscientists study a brain: watching their internal activity as they read carefully designed sentences, finding a small &ldquo;language network&rdquo; of units that responds the way the human language network does, and then switching parts off to see which abilities break. Grammar turned out to be recognised early and hard to destroy, while meaning is assembled later and breaks first, and a handful of attention heads hold factual knowledge that can be removed without touching grammar. The project closes with a brain-inspired agent, with a fast memory, sleep-like replay and a surprise signal, that keeps learning the names of new objects without forgetting the old ones.",
       stats: [], points: [],
-      peek: { img: "assets/neuro/llm_thumb.jpg", tag: "GPT-2 · lesion profiles", light: true },
+      peek: { img: "assets/neuro/llm_thumb.jpg?v=2", tag: "GPT-2 · grammar early, meaning later", light: true },
       media: [
         { img: "assets/neuro/llm_lesion_profiles.jpg", light: true, cap: "Lesion profiles in GPT-2: which abilities each lesion spares (1 = intact, 0 = chance)" },
         { img: "assets/neuro/llm_localizer.jpg", light: true, cap: "A language localizer for GPT-2: units that respond like the human language network" },
